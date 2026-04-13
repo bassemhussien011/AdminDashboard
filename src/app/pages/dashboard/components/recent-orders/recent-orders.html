@@ -1,0 +1,66 @@
+<mat-card class="orders-card">
+  <div class="orders-header">
+    <div>
+      <h3 class="orders-title">Recent Orders</h3>
+      <p class="orders-subtitle">Latest transactions overview</p>
+    </div>
+    <button mat-stroked-button color="primary" (click)="goToOrders()">
+      <mat-icon>arrow_forward</mat-icon>
+      Go to Orders Page
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="orders-loading">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="orders()" class="orders-table">
+        <ng-container matColumnDef="itemName">
+          <th mat-header-cell *matHeaderCellDef>Item Name</th>
+          <td mat-cell *matCellDef="let order">
+            <span class="item-name">{{ order.itemName }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="customer">
+          <th mat-header-cell *matHeaderCellDef>Customer</th>
+          <td mat-cell *matCellDef="let order">{{ order.customer }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="quantity">
+          <th mat-header-cell *matHeaderCellDef>Qty</th>
+          <td mat-cell *matCellDef="let order">{{ order.quantity }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let order">{{ order.date | date: 'MMM d, y' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>Price</th>
+          <td mat-cell *matCellDef="let order">{{ order.price | currency }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let order">
+            <span class="status-chip" [class]="getStatusClass(order.status)">
+              {{ order.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns"
+          class="clickable-row"
+          (click)="onRowClick(row)"
+        ></tr>
+      </table>
+    </div>
+  }
+</mat-card>

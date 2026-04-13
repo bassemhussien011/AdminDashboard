@@ -1,0 +1,31 @@
+<aside class="sidebar" [class.collapsed]="collapsed()">
+  <div class="sidebar-header">
+    <div class="logo-section">
+      <mat-icon class="logo-icon">cloud</mat-icon>
+      @if (!collapsed()) {
+        <span class="logo-text">Manager Pro</span>
+      }
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        [matTooltip]="collapsed() ? item.label : ''"
+        matTooltipPosition="right"
+        (click)="onNavClick()"
+        class="nav-item"
+      >
+        <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+        @if (!collapsed()) {
+          <span class="nav-label">{{ item.label }}</span>
+        }
+        @if (item.badge && !collapsed()) {
+          <span class="nav-badge"></span>
+        }
+      </a>
+    }
+  </nav>
+</aside>

@@ -1,0 +1,59 @@
+<div class="report-header">
+  <div class="report-left">
+    <h3 class="report-title">Report</h3>
+    <select
+      class="sales-select"
+      [ngModel]="selectedSalesFilter()"
+      (ngModelChange)="selectedSalesFilter.set($event)"
+    >
+      <option value="sales">Sales</option>
+      <option value="revenue">Revenue</option>
+      <option value="profit">Profit</option>
+    </select>
+  </div>
+
+  <div class="report-right">
+    <div class="period-tabs">
+      @for (p of periods; track p.value) {
+        <button
+          class="period-tab"
+          [class.active]="selectedPeriod() === p.value"
+          (click)="onPeriodChange(p.value)"
+        >
+          {{ p.label }}
+        </button>
+      }
+    </div>
+
+    <button class="custom-btn" (click)="onCustomToggle()">
+      <mat-icon>calendar_today</mat-icon>
+    </button>
+  </div>
+</div>
+
+@if (showCustomRange()) {
+  <div class="custom-range">
+    <mat-form-field appearance="outline" class="date-field">
+      <mat-label>From</mat-label>
+      <input
+        matInput
+        [matDatepicker]="startPicker"
+        [ngModel]="customStart()"
+        (ngModelChange)="customStart.set($event); onCustomDateChange()"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
+      <mat-datepicker #startPicker />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="date-field">
+      <mat-label>To</mat-label>
+      <input
+        matInput
+        [matDatepicker]="endPicker"
+        [ngModel]="customEnd()"
+        (ngModelChange)="customEnd.set($event); onCustomDateChange()"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
+      <mat-datepicker #endPicker />
+    </mat-form-field>
+  </div>
+}

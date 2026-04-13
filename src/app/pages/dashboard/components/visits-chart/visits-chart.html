@@ -1,0 +1,11 @@
+<div class="visits-wrapper">
+  <h3 class="visits-title">Visits</h3>
+  <div class="chart-body">
+    @if (loading()) {
+      <div class="chart-loading">
+        <mat-spinner diameter="28" />
+      </div>
+    }
+    <div #chartContainer [class.hidden]="loading()"></div>
+  </div>
+</div>

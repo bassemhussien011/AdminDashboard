@@ -1,0 +1,8 @@
+<div class="chart-body">
+  @if (loading()) {
+    <div class="chart-loading">
+      <mat-spinner diameter="36" />
+    </div>
+  }
+  <div #chartContainer [class.hidden]="loading()"></div>
+</div>

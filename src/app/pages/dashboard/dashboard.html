@@ -1,0 +1,17 @@
+<div class="dashboard">
+  <h1 class="page-title">Analytics</h1>
+
+  <app-stats-cards [cards]="statsCards()" [loading]="loadingCards()" />
+
+  <div class="charts-row">
+    <div class="report-card">
+      <app-date-filter (filterChange)="onFilterChange($event)" />
+      <app-revenue-chart [data]="revenueData()" [loading]="loadingRevenue()" />
+    </div>
+    <div class="visits-card">
+      <app-visits-chart [data]="visitsData()" [loading]="loadingVisits()" />
+    </div>
+  </div>
+
+  <app-recent-orders [orders]="recentOrders()" [loading]="loadingOrders()" />
+</div>

@@ -1,0 +1,147 @@
+.order-detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  margin-bottom: 20px;
+  color: #64748B;
+
+  mat-icon {
+    margin-right: 4px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.not-found-card {
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 12px !important;
+
+  .not-found-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #94A3B8;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    color: #1E293B;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: #64748B;
+    margin: 0 0 24px;
+  }
+}
+
+.detail-card {
+  border-radius: 12px !important;
+  padding: 32px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.detail-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 0;
+}
+
+.detail-date {
+  font-size: 14px;
+  color: #64748B;
+  margin: 4px 0 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 24px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-section {
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1E293B;
+    margin: 0 0 16px;
+  }
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.label {
+  font-size: 14px;
+  color: #64748B;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.total-row {
+  border-bottom: none;
+  border-top: 2px solid #E2E8F0;
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.total-value {
+  font-size: 18px;
+  color: #6366F1;
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &.status-delivered {
+    background: #D1FAE5;
+    color: #065F46;
+  }
+
+  &.status-processing {
+    background: #DBEAFE;
+    color: #1E40AF;
+  }
+
+  &.status-pending {
+    background: #FEF3C7;
+    color: #92400E;
+  }
+
+  &.status-cancelled {
+    background: #FEE2E2;
+    color: #991B1B;
+  }
+}

@@ -1,0 +1,111 @@
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.report-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 0;
+}
+
+.sales-select {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #64748B;
+  cursor: pointer;
+  outline: none;
+
+  &:focus {
+    border-color: #4F6BF2;
+  }
+}
+
+.report-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.period-tabs {
+  display: flex;
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.period-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #94A3B8;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    color: #64748B;
+  }
+
+  &.active {
+    background: #4F6BF2;
+    color: white;
+  }
+}
+
+.custom-btn {
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #94A3B8;
+  transition: all 0.2s;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    border-color: #4F6BF2;
+    color: #4F6BF2;
+  }
+}
+
+.custom-range {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.date-field {
+  width: 160px;
+
+  ::ng-deep {
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+}

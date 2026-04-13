@@ -1,0 +1,26 @@
+<div class="stats-grid">
+  @if (loading()) {
+    @for (_ of [1,2,3,4]; track $index) {
+      <div class="stat-card skeleton">
+        <mat-spinner diameter="28" />
+      </div>
+    }
+  } @else {
+    @for (card of cards(); track card.title) {
+      <div class="stat-card">
+        <div class="stat-icon-circle" [class]="'icon-' + card.color">
+          <mat-icon>{{ card.icon }}</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-title">{{ card.title }}</span>
+          <div class="stat-value-row">
+            <span class="stat-value">{{ card.value }}</span>
+            <span class="stat-change" [class.positive]="card.percentChange >= 0" [class.negative]="card.percentChange < 0">
+              {{ card.percentChange >= 0 ? '+' : '' }}{{ card.percentChange }}%
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

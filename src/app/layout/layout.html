@@ -1,0 +1,19 @@
+<div class="layout">
+  <!-- Mobile overlay -->
+  @if (sidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeMobileSidebar()"></div>
+  }
+
+  <!-- Sidebar -->
+  <div class="sidebar-container" [class.mobile-open]="sidebarOpen()">
+    <app-sidebar (closeMobile)="closeMobileSidebar()" />
+  </div>
+
+  <!-- Main area -->
+  <div class="main-area">
+    <app-navbar (toggleSidebar)="toggleMobileSidebar()" />
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

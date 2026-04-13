@@ -1,0 +1,34 @@
+<div class="navbar">
+  <div class="navbar-left">
+    <button mat-icon-button class="menu-toggle" (click)="onMenuToggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div class="search-box">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input type="text" placeholder="Search..." class="search-input" />
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <button mat-icon-button class="icon-btn">
+      <mat-icon>notifications_none</mat-icon>
+    </button>
+    <div class="user-avatar" [matMenuTriggerFor]="userMenu">
+      <img src="https://ui-avatars.com/api/?name=Bassem+H&background=4F6BF2&color=fff&size=36" alt="User" class="avatar-img" />
+    </div>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item>
+        <mat-icon>person</mat-icon>
+        <span>Profile</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>settings</mat-icon>
+        <span>Settings</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </div>
+</div>
